@@ -105,6 +105,9 @@ class TextConverter(object):
                 vocab_count_list = vocab_count_list[:max_vocab]
             vocab = [x[0] for x in vocab_count_list]
             self.vocab = vocab
+            save_dir_path = os.path.dirname(save_dir)
+            if save_dir_path and not os.path.exists(save_dir_path):
+                os.makedirs(save_dir_path)
             with open(save_dir, 'wb') as f:
                 pickle.dump(self.vocab, f)
 
